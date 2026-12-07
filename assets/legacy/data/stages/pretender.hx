@@ -124,6 +124,7 @@ function onCreatePost()
 	{
 		triggerEventNote('Change Character', 'gf', 'blackspeaker');
 		gf.flipX = true;
+		gf.x += gf.x -310;
 	}
 	if (ClientPrefs.shaders)
 	{

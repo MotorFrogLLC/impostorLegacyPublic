@@ -29,10 +29,10 @@ function onCreatePost()
 	if (ClientPrefs.bfSkin == 'noob49player')
 	{
 		gf.flipX = true;
-		if (!stage.getFlag('pixel'))gf.x -= 350;
+		if (!stage.getFlag('pixel'))gf.x -= 310;
 		if (curSong == 'Don\'t Lied') {
 			gf.flipX = false;
-			gf.x += 350;
+			gf.x += 310;
 		}
 	}
 }
