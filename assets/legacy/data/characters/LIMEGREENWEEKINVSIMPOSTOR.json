@@ -1,80 +1,80 @@
 {
-    "pausePortrait": "jads",
+	"pausePortrait": "jads",
 	"animations": [
 		{
-			"offsets": [
-				0,
-				0
-			],
+			"loop": false,
 			"cameraOffset": [
 				0,
 				0
 			],
-			"loop": false,
-			"fps": 24,
-			"anim": "idle",
-			"indices": [],
-			"name": "Idle"
-		},
-		{
 			"offsets": [
-				24,
+				0,
 				0
 			],
+			"anim": "idle",
+			"fps": 24,
+			"name": "Idle",
+			"indices": []
+		},
+		{
+			"loop": false,
 			"cameraOffset": [
 				-30,
 				0
 			],
-			"loop": false,
-			"fps": 24,
+			"offsets": [
+				27,
+				0
+			],
 			"anim": "singLEFT",
-			"indices": [],
-			"name": "SIng Left"
+			"fps": 24,
+			"name": "SIng Left",
+			"indices": []
 		},
 		{
-			"offsets": [
-				-9,
-				-35
-			],
+			"loop": false,
 			"cameraOffset": [
 				0,
 				30
 			],
-			"loop": false,
-			"fps": 24,
+			"offsets": [
+				-20,
+				-31
+			],
 			"anim": "singDOWN",
-			"indices": [],
-			"name": "Sing Down"
+			"fps": 24,
+			"name": "Sing Down",
+			"indices": []
 		},
 		{
-			"offsets": [
-				-60,
-				32
-			],
+			"loop": false,
 			"cameraOffset": [
 				0,
 				-30
 			],
-			"loop": false,
-			"fps": 24,
+			"offsets": [
+				-59,
+				35
+			],
 			"anim": "singUP",
-			"indices": [],
-			"name": "Sing Up"
+			"fps": 24,
+			"name": "Sing Up",
+			"indices": []
 		},
 		{
-			"offsets": [
-				-8,
-				-7
-			],
+			"loop": false,
 			"cameraOffset": [
 				30,
 				0
 			],
-			"loop": false,
-			"fps": 24,
+			"offsets": [
+				-24,
+				-4
+			],
 			"anim": "singRIGHT",
-			"indices": [],
-			"name": "Sing Right"
+			"fps": 24,
+			"name": "Sing Right",
+			"indices": []
 		}
 	],
 	"no_antialiasing": false,
@@ -85,9 +85,11 @@
 	],
 	"dance_every": 2,
 	"gameover_intial_sound": null,
+	"flags": {},
 	"scalableOffsets": false,
 	"gameover_confirm_sound": null,
 	"healthicon": "jads",
+	"afterimages": true,
 	"gameover_character": null,
 	"vslice_sustains": false,
 	"flip_x": false,

@@ -87,6 +87,7 @@ Current version: **1.1.2**
 - Game Over can now be skipped more quickly ([#14](https://github.com/inky03/impostorLegacyPublic/pull/14) by @TechnikTil)
 - Repacked Torture Pip and Ziffy ([#21](https://github.com/inky03/impostorLegacyPublic/pull/21) by @RosalinaFan573)
 - "WTF" text in O2 now uses the player characters healthbar color. ([#15](https://github.com/inky03/impostorLegacyPublic/pull/15) by @IdksStuff)
+- An unused fixed JADS sprite was brought back.
 
 ### Bugfixes
 - Fixed note pooling system
