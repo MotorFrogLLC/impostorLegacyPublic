@@ -151,7 +151,10 @@
 	"dance_every": 2,
 	"gameover_intial_sound": null,
 	"flags": {
-		"customMonotone": "bfairshipcalm"
+		"variants": {
+			"victory": "bfairshipcalm",
+			"customMonotone": "bfairshipcalm"
+		}
 	},
 	"scalableOffsets": false,
 	"gameover_confirm_sound": null,

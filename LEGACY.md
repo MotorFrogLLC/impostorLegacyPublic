@@ -42,67 +42,70 @@ Current version: **1.1.2**
 ## 1.1.5 (? 2026)
 
 ### For modders
-- Moved Hscript backend from Iris to Insanity
-	- Scripted classes / enums / abstracts are now supported
-	- Some missing Haxe syntax features are now supported
-- Refactored a lot of interface code for convenience
-	- ex. Freeplay, Dialogue, UI code
-- Dialogue is more flexible
-	- Conversation history can now be scrolled through
-	- Can now properly handle more than 3 dialogue characters at once
-	- Bubbles will now stretch to fit text content (instead of squishing the text)
-	- Dialogue characters pivots are now in the bottom center instead of top left
-	- `"sound"` in dialogue characters can now optionally hold an array of sounds for variation
-	- Fields `"scale"`, `"no_antialiasing"`, `"flipX"`, `"zIndex"`, `"offsets"` (like "position") now supported in dialogue characters
-- Additional utility functions are now included in runtime shaders (see `funkin.game.shaders.PostEffectShader`)
-- `taskGroup` is now created on init (song scripts should be able to toy around with it better now)
-- Custom awards can now be added (WIP)
-- FreeplayState mods scripts will now execute when said mods are selected in the Freeplay menu
+- Moved Hscript backend from Iris to Insanity.
+	- Scripted classes / enums / abstracts are now supported.
+	- Some missing Haxe syntax features are now supported.
+- Refactored a lot of interface code for convenience.
+	- ex. Freeplay, Dialogue, UI code.
+- Dialogue is more flexible.
+	- Conversation history can now be scrolled through.
+	- Can now properly handle more than 3 dialogue characters at once.
+	- Bubbles will now stretch to fit text content. (instead of squishing the text)
+	- Dialogue characters pivots are now in the bottom center instead of top left.
+	- `"sound"` in dialogue characters can now optionally hold an array of sounds for variation.
+	- Fields `"scale"`, `"no_antialiasing"`, `"flipX"`, `"zIndex"`, `"offsets"` (like "position") now supported in dialogue characters.
+- Additional utility functions are now included in runtime shaders. (see `funkin.game.shaders.PostEffectShader`)
+- `taskGroup` is now created on init. (song scripts should be able to toy around with it better now)
+- Custom awards can now be added. (WIP)
+- FreeplayState mods scripts will now execute when said mods are selected in the Freeplay menu.
 - Freeplay cards ([#18](https://github.com/inky03/impostorLegacyPublic/pull/18) by @MC28-Bruv) and cosmicube nodes can now have scripts!
-	- Under `scripts/freeplayCards` and `scripts/cosmicubeNodes` respectively
-	- Custom unlock requirements can now be scripted
-- Updated debug text appearance
-- Updated some `Paths` functions for completion
-- Changed Character Editor opponent silhouette to Red Impostor ([#36](https://github.com/inky03/impostorLegacyPublic/pull/36) by @biomseed)
-- Added support for custom Monotone pets ([#12](https://github.com/inky03/impostorLegacyPublic/pull/12) by @babyMan32)
-- Skins can now have a `defeatScared` variant in Defeat and Finale ([#16](https://github.com/inky03/impostorLegacyPublic/pull/16) by @babyMan32)
-- Mods can now retrieve Discord username with Hscript ([#9](https://github.com/inky03/impostorLegacyPublic/pull/9) by @SilvieCatGirl)
+	- Under `scripts/freeplayCards` and `scripts/cosmicubeNodes` respectively.
+	- Custom unlock requirements can now be scripted.
+- Updated debug text appearance.
+- Updated some `Paths` functions for completion.
+- Changed Character Editor opponent silhouette to Red Impostor. ([#36](https://github.com/inky03/impostorLegacyPublic/pull/36) by @biomseed)
+- Added support for custom Monotone pets. ([#12](https://github.com/inky03/impostorLegacyPublic/pull/12) by @babyMan32)
+- Pets can now make use of the `backlit` flag for stages where a Defeat rimlight is used.
+- A new `backlitboil` flag was created for Boiling Point to disable rimlight for skins or pets.
+- Skins can now have a `defeatScared` variant in Defeat and Finale. ([#16](https://github.com/inky03/impostorLegacyPublic/pull/16) by @babyMan32)
+- Skins can also have a `victory` variant for Victory.
+- Mods can now retrieve Discord username with Hscript. ([#9](https://github.com/inky03/impostorLegacyPublic/pull/9) by @SilvieCatGirl)
 
 ### Additions
-- Blend modes
-	- Should be supported in more devices
-	- `SHADER` blend mode is also now supported
+- Blend modes:
+	- Should be supported in more devices.
+	- `SHADER` blend mode is also now supported.
 - Chef BF given a Monotone variant.
 
 ### Changes
 - Game has been buffed.
-- Rewritten input system for performance and gamepad responsiveness
-- Optimized code and assets for more stages
+- Rewritten input system for performance and gamepad responsiveness.
+- Optimized code and assets for more stages.
 - Cosmicube node images are now only loaded when on screen.
 	- Entering the menu should now be less memory intensive.
 - Regular BF has been given a windy variant.
-- Repacked more sprites into texture atlases
-- Game Over sound now fades out in Turbulence
-- Generic Game Over animations are now more consistent for some characters ([#20](https://github.com/inky03/impostorLegacyPublic/pull/20) by @RosalinaFan573)
-- Game Over can now be skipped more quickly ([#14](https://github.com/inky03/impostorLegacyPublic/pull/14) by @TechnikTil)
-- Repacked Torture Pip and Ziffy ([#21](https://github.com/inky03/impostorLegacyPublic/pull/21) by @RosalinaFan573)
+- Repacked more sprites into texture atlases.
+- Game Over sound now fades out in Turbulence.
+- Generic Game Over animations are now more consistent for some characters. ([#20](https://github.com/inky03/impostorLegacyPublic/pull/20) by @RosalinaFan573)
+- Game Over can now be skipped more quickly. ([#14](https://github.com/inky03/impostorLegacyPublic/pull/14) by @TechnikTil)
+- Repacked Torture Pip and Ziffy. ([#21](https://github.com/inky03/impostorLegacyPublic/pull/21) by @RosalinaFan573)
 - "WTF" text in O2 now uses the player characters healthbar color. ([#15](https://github.com/inky03/impostorLegacyPublic/pull/15) by @IdksStuff)
 - An unused fixed JADS sprite was brought back.
 
 ### Bugfixes
-- Fixed note pooling system
-- Icons readded to cosmicube items
-- Fixed BPM desync issues in Chart Editor
-- Fixed camera cutoff when using Camera Twist event
-- Mods with weeks hidden in Story Mode no longer require song completion by default (rendering them inaccessible without dev flags)
+- Fixed note pooling system.
+- Icons readded to cosmicube items.
+- Fixed BPM desync issues in Chart Editor.
+- Fixed camera cutoff when using Camera Twist event.
+- Mods with weeks hidden in Story Mode no longer require song completion by default. (rendering them inaccessible without dev flags)
 - Fixed a game breaking issue when opening the Credits during a modded song.
-- Fixed section desync when playtesting with Start on Time
+- Fixed section desync when playtesting with Start on Time.
 - Fixed current beat being inaccurate in some cases.
 - Fixed skateboard not appearing on Danger.
 - Fixed loop points for some characters.
 - Fixed clipping in Polus BF's jacket.
 - Fixed BF position in Maroon's stage.
-- Fixed Pico icon positioning
+- Fixed Pico icon positioning.
 - Pets should be better positioned and scaled in the Cafeteria stage.
 - Fixed some charts:
 	- Added missing notes to Trot Away & Dont Lied ([#13](https://github.com/inky03/impostorLegacyPublic/pull/13) by @IdksStuff)

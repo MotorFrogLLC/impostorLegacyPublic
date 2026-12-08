@@ -177,7 +177,7 @@ function onCreatePost()
 			boyfriend.useRenderTexture = true;
 		}
 		
-		if (hasPet)
+		if (hasPet && boyfriend.getFlag('backlit') != true)
 		{
 			petRim = new funkin.game.shaders.ExtraDropShadowShader().copyFrom(blackRimlightBase);
 			petRim.attachedSprite = pet;

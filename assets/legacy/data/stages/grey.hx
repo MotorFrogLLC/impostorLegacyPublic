@@ -141,7 +141,7 @@ function onCreatePost()
 			gfRim.attachedSprite = gf;
 			gf.useRenderTexture = true;
 		}
-		if (hasPet)
+		if (hasPet && pet.getFlag('backlit') != true)
 		{
 			petRim = new funkin.game.shaders.ExtraDropShadowShader().copyFrom(rimlightBase);
 			petRim.attachedSprite = pet;

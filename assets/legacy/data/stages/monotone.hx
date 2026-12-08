@@ -554,7 +554,7 @@ function defeatness(ya:Bool)
 			boyfriend.useRenderTexture = true;
 		}
 		
-		if (hasPet)
+		if (hasPet && pet.getFlag('backlit') != true)
 		{
 			petRimlight.attachedSprite = pet;
 			pet.useRenderTexture = true;

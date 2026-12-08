@@ -115,13 +115,13 @@ function onCreatePost()
 			  0,   0,  0, 1,  0
 		], 330, 25, .01);
 		
-		if (hasBfSkin && boyfriend.curCharacter != 'bf-lava' && boyfriend.curCharacter != 'maroonplayablelava')
+		if (hasBfSkin && boyfriend.getFlag('backlitboil') != true)
 		{
 			bfRim = blackRimlightBase;
 			bfRim.attachedSprite = boyfriend;
 			boyfriend.useRenderTexture = (boyfriend.curCharacter == 'bf-ghost');
 		}
-		if (hasPet)
+		if (hasPet && pet.getFlag('backlitboil') != true)
 		{
 			petRim = new funkin.game.shaders.ExtraDropShadowShader().copyFrom(blackRimlightBase);
 			petRim.layers[0].angle = 50;
