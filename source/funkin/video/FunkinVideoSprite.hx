@@ -163,23 +163,16 @@ class FunkinVideoSprite extends FlxVideoSprite
 		
 		_lastTime = secs;
 		
-		if (ClientPrefs.subtitles)
-		{
-			captions.time = time;
-			
-			captions.update(elapsed);
-		}
+		captions.time = time;
+		captions.update(elapsed);
 	}
 	
 	public override function draw():Void
 	{
 		super.draw();
 		
-		if (ClientPrefs.subtitles)
-		{
-			captions.cameras = cameras;
-			captions.draw();
-		}
+		captions.cameras = cameras;
+		captions.draw();
 	}
 	
 	inline function get_time():Float return _time;
@@ -201,7 +194,7 @@ class FunkinVideoSprite extends FlxVideoSprite
 	{
 		captions.empty();
 		
-		if (location is String)
+		if (ClientPrefs.subtitles && (location is String))
 		{
 			final srtPath:String = '${location.withoutExtension()}.srt';
 			

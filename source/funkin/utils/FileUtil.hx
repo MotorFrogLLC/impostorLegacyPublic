@@ -111,4 +111,65 @@ class FileUtil
 		
 		return bytes;
 	}
+	
+	/**
+	 * Create a directory if it doesn't already exist.
+	 * Only works on native.
+	 *
+	 * @param dir The path to the directory.
+	*/
+	public static function createDirIfNotExists(dir:String):Void
+	{
+		if (!FileSystem.exists(dir)) FileSystem.createDirectory(dir);
+	}
+	
+	/**
+	 * Runs platform-specific code to open a path in the file explorer.
+	 *
+	 * @param pathFolder The path of the folder to open.
+	 * @param createIfNotExists If `true`, creates the folder if missing; otherwise, throws an error.
+	 */
+	public static function openFolder(pathFolder:String, createIfNotExists:Bool = true):Void
+	{
+		pathFolder = pathFolder.trim();
+		
+		if (createIfNotExists)
+		{
+			createDirIfNotExists(pathFolder);
+		}
+		else if (!FileSystem.exists(pathFolder))
+		{
+			throw 'Path is not a directory: "$pathFolder"';
+		}
+		
+		#if windows
+		Sys.command('explorer', [pathFolder.replace('/', '\\')]);
+		#elseif mac
+		Sys.command('open', [pathFolder]);
+		#elseif linux
+		var exitCode = Sys.command('xdg-open', [pathFolder]);
+		if (exitCode == 0) return;
+		var fileManagers:Array<String> = [
+			'dolphin',
+			'nautilus',
+			'nemo',
+			'thunar',
+			'caja',
+			'konqueror',
+			'spacefm',
+			'pcmanfm'
+		];
+		
+		for (fm in fileManagers)
+		{
+			if (Sys.command('which', [fm]) == 0)
+			{
+				exitCode = Sys.command(fm, [pathFolder]);
+				if (exitCode == 0) return;
+			}
+		}
+		
+		trace('No compatible file manager found for Linux.');
+		#end
+	}
 }

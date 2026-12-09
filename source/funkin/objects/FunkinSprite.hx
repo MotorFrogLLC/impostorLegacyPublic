@@ -175,18 +175,22 @@ class FunkinSprite extends FlxAnimate
 	 * 
 	 * If still fails, `Null` is returned.
 	 */
-	public function correctAnimationName(animName:String):Null<String> // from base game !
+	public inline function correctAnimationName(?animName:String):Null<String> // from base game !
 	{
-		if (hasAnim(animName)) return animName;
-		
 		// strip any post fix
-		if (animName.lastIndexOf('-') != -1)
+		while (!hasAnim(animName))
 		{
-			final correctedName = animName.substring(0, animName.lastIndexOf('-'));
-			return correctAnimationName(correctedName);
+			if (animName.lastIndexOf('-') == -1)
+			{
+				animName = null;
+				
+				break;
+			}
+			
+			animName = animName.substring(0, animName.lastIndexOf('-'));
 		}
 		
-		return null;
+		return animName;
 	}
 	
 	/**

@@ -45,9 +45,24 @@ class Bopper extends FunkinSprite
 	var danced:Bool = false;
 	
 	/**
-	 * Suffix added to the characters `dance` animation.
+	 * Suffix added to the bopper's `dance` animation.
 	 */
 	public var idleSuffix:String = '';
+	
+	/**
+	 * Suffix added to the bopper's animations.
+	 */
+	public var animSuffix:String = '';
+	
+	/**
+	 * If true, bopper will not idle again until the current animation is finished
+	 */
+	public var specialAnim:Bool = false;
+	
+	/**
+	 * if an idle animation goes over a certain amount of frames, it wont play every couple of beats. set this to `true` to force the idle to play even if the animation isnt' complete
+	 */
+	public var forceDance:Bool = false;
 	
 	//-----
 	
@@ -66,6 +81,17 @@ class Bopper extends FunkinSprite
 	 */
 	public var canDance:Bool = true;
 	
+	public override function update(elapsed:Float):Void
+	{
+		if (specialAnim && canDanceAgain())
+		{
+			specialAnim = false;
+			dance(forceDance);
+		}
+		
+		super.update(elapsed);
+	}
+	
 	/**
 	 * Makes the sprite "dance".
 	 */
@@ -76,7 +102,7 @@ class Bopper extends FunkinSprite
 			recalculateDanceIdle();
 		}
 		
-		if (!canDance) return;
+		if (specialAnim || !canDance) return;
 		
 		if (alternatingDance)
 		{
@@ -90,6 +116,13 @@ class Bopper extends FunkinSprite
 		}
 	}
 	
+	override function playAnim(animToPlay:String, isForced:Bool = false, isReversed:Bool = false, frame:Int = 0)
+	{
+		specialAnim = false;
+		
+		super.playAnim(animToPlay + animSuffix, isForced, isReversed, frame);
+	}
+	
 	/**
 	 * Updates if the current character has a alternating `left/right` dance
 	 */
@@ -101,6 +134,11 @@ class Bopper extends FunkinSprite
 	public function onBeatHit(beat:Int)
 	{
 		if (!isAnimNull() && beat % (danceEveryNumBeats * danceSpeed) == 0) dance();
+	}
+	
+	function canDanceAgain():Bool
+	{
+		return isAnimFinished();
 	}
 	
 	override function destroy()

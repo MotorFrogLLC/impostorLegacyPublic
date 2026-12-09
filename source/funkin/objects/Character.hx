@@ -37,7 +37,6 @@ class Character extends Bopper implements IFlags
 	public var holdTimer:Float = 0;
 	
 	public var animTimer:Float = 0;
-	public var specialAnim:Bool = false;
 	public var holding(default, set):Bool = false;
 	public var stunned:Bool = false;
 	
@@ -48,20 +47,10 @@ class Character extends Bopper implements IFlags
 	 */
 	public var singDuration:Float = 4;
 	
-	public var animSuffix:String = '';
-	public var animSuffixExclusions = ['idle', 'danceLeft', 'danceRight', 'miss'];
-	
-	/**
-	 * if true, character uses `danceLeft` and `danceRight` instead of `idle`
-	 */
-	public var danceIdle:Bool = false;
-	
-	public var skipDance:Bool = false;
-	
-	/**
-	 * if an idle animation goes over a certain amount of frames, it wont play every couple of beats. set this to `true` to force the idle to play even if the animation isnt' complete
-	**/
-	public var forceDance:Bool = false;
+	@:deprecated('Use canDance instead')
+	public var skipDance(get, set):Bool;
+	function get_skipDance():Bool return !canDance;
+	function set_skipDance(v:Bool):Bool return (canDance = !v);
 	
 	/**
 	 * The characters health icon
@@ -293,13 +282,9 @@ class Character extends Bopper implements IFlags
 		setBaseFrameSize();
 	}
 	
-	override function update(elapsed:Float)
+	override function update(elapsed:Float):Void
 	{
-		if (debugMode || isAnimNull())
-		{
-			super.update(elapsed);
-			return;
-		}
+		if (debugMode || isAnimNull()) return super.update(elapsed);
 		
 		if (animTimer > 0)
 		{
@@ -311,7 +296,7 @@ class Character extends Bopper implements IFlags
 			}
 		}
 		
-		if (!holding && isAnimFinished())
+		if (canDanceAgain())
 		{
 			if (specialAnim)
 			{
@@ -356,6 +341,11 @@ class Character extends Bopper implements IFlags
 		super.draw();
 	}
 	
+	override function canDanceAgain():Bool
+	{
+		return (!holding && isAnimFinished());
+	}
+	
 	function set_holding(isIt:Bool):Bool
 	{
 		if (!isIt && holding && holdTimer >= Conductor.stepCrotchet * 0.001 * singDuration)
@@ -375,13 +365,6 @@ class Character extends Bopper implements IFlags
 		if (debugMode || specialAnim || skipDance) return;
 		
 		super.dance(forced);
-	}
-	
-	override function playAnim(animToPlay:String, isForced:Bool = false, isReversed:Bool = false, frame:Int = 0)
-	{
-		specialAnim = false;
-		
-		super.playAnim(animToPlay + animSuffix, isForced, isReversed, frame);
 	}
 	
 	override function onBeatHit(beat:Int)

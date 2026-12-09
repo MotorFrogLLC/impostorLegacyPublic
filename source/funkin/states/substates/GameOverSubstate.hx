@@ -90,7 +90,7 @@ class GameOverSubstate extends MusicBeatSubstate
 				boyfriend.x += boyfriend.positionArray[0] - PlayState.instance.boyfriend.positionArray[0];
 				boyfriend.y += boyfriend.positionArray[1] - PlayState.instance.boyfriend.positionArray[1];
 			}
-			boyfriend.skipDance = true;
+			boyfriend.canDance = false;
 			add(boyfriend);
 			
 			camFollow = new FlxObject(boyfriend.getMidpoint()
