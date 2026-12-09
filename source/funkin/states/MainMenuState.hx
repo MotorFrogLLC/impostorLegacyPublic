@@ -39,6 +39,7 @@ class MainMenuState extends MusicBeatState
 	
 	var redMenu:FlxSprite;
 	var greenMenu:FlxSprite;
+	var modButton:FlxSprite;
 	var logo:FlxSprite;
 	
 	var starFG:FlxBackdrop;
@@ -120,6 +121,9 @@ class MainMenuState extends MusicBeatState
 		vignette.scrollFactor.set();
 		vignette.active = false;
 		add(vignette);
+		
+		modButton = new FlxSprite(20, 32).loadGraphic(Paths.image('menu/main/modButton'));
+		add(modButton);
 		
 		if (ClientPrefs.finaleState == ACTIVE)
 		{
@@ -438,6 +442,15 @@ class MainMenuState extends MusicBeatState
 					if (FlxG.mouse.justPressed) select();
 					break;
 				}
+			}
+			
+			if (FlxG.mouse.justPressed && FlxG.mouse.overlaps(modButton))
+			{
+				lockMovement = true;
+				openSubState(new funkin.states.substates.ModsSubState());
+				subStateClosed.addOnce((_) -> lockMovement = false);
+				
+				return super.update(elapsed);
 			}
 		}
 		

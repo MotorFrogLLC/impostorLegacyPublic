@@ -61,11 +61,12 @@ class CosmicubeData
 		
 	public static function reload(hard:Bool = true):Void
 	{
-		if (!hard && cosmicubeList.length > 0) return;
-		
-		cosmicubeList.resize(0);
-		cosmicubeMetas.clear();
-		cosmicubeItems.clear();
+		if (hard)
+		{
+			cosmicubeList.resize(0);
+			cosmicubeMetas.clear();
+			cosmicubeItems.clear();
+		}
 		
 		var directories:Array<String> = [Paths.mods(), Paths.getCorePath()];
 		
@@ -90,6 +91,8 @@ class CosmicubeData
 				if (!file.endsWith('.json')) continue;
 				
 				var fileName:String = file.substr(0, file.indexOf('.json'));
+				
+				if (cosmicubeMetas.exists(fileName) && !hard) continue;
 				
 				var meta:CosmicubeMetadata = haxe.Json.parse(File.getContent('$dir/$file'));
 				meta.fileName = fileName;
