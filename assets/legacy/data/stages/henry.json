@@ -5,5 +5,8 @@
 
 	"boyfriend": [1100, 200],
 	"girlfriend": [525, 230],
-	"opponent": [270, 200]
+	"opponent": [270, 200],
+	"flags": {
+		"airship": true
+	}
 }
