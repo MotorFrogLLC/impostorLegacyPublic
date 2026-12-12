@@ -86,7 +86,7 @@
 	"gameover_confirm_sound": null,
 	"healthicon": "tomongus-pixel",
 	"afterimages": true,
-	"gameover_character": null,
+	"gameover_character": "genericDeath-noMic",
 	"vslice_sustains": false,
 	"flip_x": false,
 	"healthbar_colour": -39057,

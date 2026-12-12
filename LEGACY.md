@@ -2,7 +2,7 @@
 TWITTER ACCOUNT: [@VSIMPOSTOR](https://twitter.com/VSIMPOSTOR)<br>
 WEBSITE: https://vsimpostor.com/
 
-# SUPPORTED LANGUAGES (as of 1.1.1)
+# SUPPORTED LANGUAGES (as of 1.1.2)
 - English (United States)
 - English (United Kingdom)
 - French
@@ -37,7 +37,7 @@ WEBSITE: https://vsimpostor.com/
 - Lithuanian
 
 # CHANGELOG
-Current version: **1.1.2**
+Current version: **1.1.2**[^1]
 
 ## 1.1.5 (? 2026)
 
@@ -720,3 +720,5 @@ Below is a list of changes made to weeks / songs.
 - Fabs, Clowfoe and Monotone sprites updated.
 - Top 10 is still in the mod.
 - Added a vent.
+
+[^1]: **Format (`X.Y.Za`)**: `X` = Legacy release, `Y` = Major update, `Z` = Minor update, `a–z` = Hotfix.

@@ -38,7 +38,11 @@ Current version: **1.1.2**
 - Weird BF stabbed and scared animations fixed.
 - A couple charts were fixed. (GitHub contribution)
 - Crew GF was given a Weird variant. (GitHub contribution)
-- Both Crew BF and Crew GF were given a Weird Sheriff variant. (GitHub contribution)
+- Playable JADSPOSTOR was cleaned up and most of his features were commented out.
+- Playable JADPOSTOR's icon has been updated.
+- Given icons for playable Tomongus.
+  - It's pixel playable's gameover was fixed.
+- Some playable characters had their scaling and positions tweaked.
 - The Speaker Black skin now offsets correctly when used in Pretender or with Noob49.
 
 ## 1.1.2 (july 23 2026)
