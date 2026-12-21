@@ -25,6 +25,8 @@ class MainMenuState extends MusicBeatState
 	public static var fromTitle:Bool = false;
 	
 	var lockMovement:Bool = false;
+	var masterCodeBuffer:String = '';
+	var masterCodeTimer:Float = 0;
 	var mouseMode:Bool = false;
 	
 	static var curMenuItem:Int = 0;
@@ -408,6 +410,57 @@ class MainMenuState extends MusicBeatState
 		}
 	}
 	
+	function unlockEverything():Void
+	{
+		// Unlock progression and cosmetics in the local save.
+		ClientPrefs.forceUnlock = true;
+		ClientPrefs.forceUnlockReq = true;
+		
+		WeekData.reloadWeekFiles(false);
+		for (week in WeekData.weeksList)
+			StoryMenuState.weekCompleted.set(week, true);
+		
+		for (song in ProgressionUtil.allSongs)
+			Highscore.songCompleted.set(Paths.sanitize(song), true);
+		
+		ClientPrefs.cosmicubeUnlocks = ProgressionUtil.allItems.copy();
+		for (award in GameFlags.getAwards())
+			GameFlags.giveAchievement(award.id);
+		
+		FlxG.save.data.weekCompleted = StoryMenuState.weekCompleted;
+		FlxG.save.data.songCompleted = Highscore.songCompleted;
+		ClientPrefs.flushSave();
+		FlxG.sound.play(Paths.sound('confirmMenu'));
+		trace('MASTER cheat activated: everything unlocked.');
+	}
+	
+	function checkMasterCode(elapsed:Float):Void
+	{
+		if (masterCodeTimer > 0) masterCodeTimer -= elapsed;
+		else masterCodeBuffer = '';
+		
+		var pressed:String = '';
+		if (FlxG.keys.justPressed.M) pressed = 'm';
+		else if (FlxG.keys.justPressed.A) pressed = 'a';
+		else if (FlxG.keys.justPressed.S) pressed = 's';
+		else if (FlxG.keys.justPressed.T) pressed = 't';
+		else if (FlxG.keys.justPressed.E) pressed = 'e';
+		else if (FlxG.keys.justPressed.R) pressed = 'r';
+		
+		if (pressed.length == 0) return;
+		masterCodeTimer = 2.0;
+		masterCodeBuffer += pressed;
+		if (!'master'.startsWith(masterCodeBuffer))
+			masterCodeBuffer = (pressed == 'm' ? 'm' : '');
+		
+		if (masterCodeBuffer == 'master')
+		{
+			masterCodeBuffer = '';
+			masterCodeTimer = 0;
+			unlockEverything();
+		}
+	}
+	
 	override function update(elapsed:Float)
 	{
 		if (FlxG.sound.music != null)
@@ -418,6 +471,8 @@ class MainMenuState extends MusicBeatState
 		
 		starBG.x -= 4.5 * elapsed;
 		starFG.x -= 9 * elapsed;
+		
+		checkMasterCode(elapsed);
 		
 		if (FlxG.keys.justPressed.SEVEN) FlxG.switchState(new MasterEditorMenu());
 		
